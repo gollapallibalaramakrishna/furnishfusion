@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FurnishFusion | Premium Furniture Marketplace</title>
+
+    <meta name="description" content="Discover premium furniture for your dream home at FurnishFusion. Explore sofas, beds, chairs, dining furniture and more.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='advanced.css') }}">
+</head>
+
+<body>
+
+<!-- TOP OFFER BAR -->
+<div class="top-bar">
+    ✨ Welcome to FurnishFusion | Special offers on premium furniture ✨
+</div>
+
+
+<!-- HEADER -->
+<header>
+
+    <a href="#home" class="logo">
+        Furnish<span>Fusion</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#room-planner">3D Room Planner</a>
+        <a href="#advanced">Smart Features</a>
+        <a href="#categories">Categories</a>
+        <a href="#offers">Offers</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="/account">My Account</a>
+        <a href="/admin">Admin</a>
+    </nav>
+
+    <div class="header-buttons">
+
+        <button onclick="openCart()">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+
+        <button
+            id="ff-account-trigger"
+            >
+            Account
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span>WELCOME TO FURNISHFUSION</span>
+
+        <h1>
+            Make Your Home
+            Beautiful & Stylish
+        </h1>
+
+        <p>
+            Discover elegant furniture designed to bring comfort,
+            beauty and style into every corner of your home.
+            Find your perfect furniture with FurnishFusion.
+        </p>
+
+        <a href="#shop" class="shop-btn">
+            Explore Collection →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features">
+
+    <div>
+        🚚
+        <b>Free Delivery</b>
+        <small>On selected orders</small>
+    </div>
+
+    <div>
+        ⭐
+        <b>Premium Quality</b>
+        <small>Quality you can trust</small>
+    </div>
+
+    <div>
+        🔒
+        <b>Secure Shopping</b>
+        <small>Safe shopping experience</small>
+    </div>
+
+    <div>
+        🎧
+        <b>Customer Support</b>
+        <small>Here to help you</small>
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES SECTION -->
+<section class="categories" id="categories">
+
+    <h2>Shop By Category</h2>
+
+    <p>
+        Find the perfect furniture for every space in your home.
+    </p>
+
+    <div class="category-list">
+
+        <a href="#shop" data-category="sofas">
+            🛋️
+            <h3>Sofas</h3>
+        </a>
+
+        <a href="#shop" data-category="beds">
+            🛏️
+            <h3>Beds</h3>
+        </a>
+
+        <a href="#shop" data-category="chairs">
+            🪑
+            <h3>Chairs</h3>
+        </a>
+
+        <a href="#shop" data-category="dining">
+            🍽️
+            <h3>Dining</h3>
+        </a>
+
+        <a href="#shop" data-category="storage">
+            🗄️
+            <h3>Storage</h3>
+        </a>
+
+        <a href="#shop" data-category="decor">
+            🪴
+            <h3>Decor</h3>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- OFFER BANNER -->
+<section class="offer-banner" id="offers">
+
+    <div>
+
+        <span>LIMITED TIME OFFER</span>
+
+        <h2>
+            Make Your Dream Home
+            More Beautiful
+        </h2>
+
+        <p>
+            Explore our selected furniture collection
+            and discover something special for your home.
+        </p>
+
+        <a href="#shop">
+            Shop Now →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SHOP SECTION -->
+<section class="products" id="shop">
+
+    <h2>Our Furniture Collection</h2>
+
+    <p>
+        Explore our carefully selected furniture collection.
+    </p>
+
+
+    <!-- SEARCH BAR -->
+    <div class="search-container">
+
+        <input
+            type="search"
+            id="product-search"
+            placeholder="Search furniture, sofas, beds..."
+            aria-label="Search furniture products">
+
+        <button type="button" id="clear-search">
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- FILTER BUTTONS -->
+    <div class="filter-buttons">
+
+        <button type="button" data-category="all">
+            All Products
+        </button>
+
+        <button type="button" data-category="sofas">
+            Sofas
+        </button>
+
+        <button type="button" data-category="beds">
+            Beds
+        </button>
+
+        <button type="button" data-category="chairs">
+            Chairs
+        </button>
+
+        <button type="button" data-category="dining">
+            Dining
+        </button>
+
+        <button type="button" data-category="storage">
+            Storage
+        </button>
+
+        <button type="button" data-category="decor">
+            Decor
+        </button>
+
+    </div>
+
+
+    <!-- PRODUCT LIST -->
+    <div class="product-list">
+
+
+        <!-- PRODUCT 1 -->
+        <div class="product-card" data-category="sofas">
+
+            <span class="discount">BEST SELLER</span>
+
+            <img
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800"
+                alt="Modern premium sofa">
+
+            <h3>Luxury Modern Sofa</h3>
+
+            <p class="price">₹24,999</p>
+
+            <p class="product-description">
+                Comfortable modern sofa for your living room.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card" data-category="beds">
+
+            <span class="discount">POPULAR</span>
+
+            <img
+                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800"
+                alt="Wooden king size bed">
+
+            <h3>King Size Wooden Bed</h3>
+
+            <p class="price">₹32,499</p>
+
+            <p class="product-description">
+                Elegant wooden bed for a peaceful bedroom.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+        <div class="product-card" data-category="chairs">
+
+            <img
+                src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800"
+                alt="Modern designer chair">
+
+            <h3>Designer Lounge Chair</h3>
+
+            <p class="price">₹8,999</p>
+
+            <p class="product-description">
+                Stylish chair designed for everyday comfort.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+        <div class="product-card" data-category="dining">
+
+            <img
+                src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800"
+                alt="Modern dining table">
+
+            <h3>Premium Dining Table</h3>
+
+            <p class="price">₹18,499</p>
+
+            <p class="product-description">
+                Beautiful dining table for family gatherings.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 5 -->
+        <div class="product-card" data-category="storage">
+
+            <img
+                src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800"
+                alt="Modern storage cabinet">
+
+            <h3>Modern Storage Cabinet</h3>
+
+            <p class="price">₹12,999</p>
+
+            <p class="product-description">
+                Organize your home with elegant storage space.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 6 -->
+        <div class="product-card" data-category="decor">
+
+            <img
+                src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800"
+                alt="Elegant home decor">
+
+            <h3>Elegant Home Decor</h3>
+
+            <p class="price">₹2,499</p>
+
+            <p class="product-description">
+                Add a beautiful finishing touch to your home.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 7 -->
+        <div class="product-card" data-category="sofas">
+
+            <img
+                src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=800"
+                alt="Comfortable living room sofa">
+
+            <h3>Classic Comfort Sofa</h3>
+
+            <p class="price">₹21,999</p>
+
+            <p class="product-description">
+                A classic sofa for comfortable family time.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 8 -->
+        <div class="product-card" data-category="beds">
+
+            <img
+                src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=800"
+                alt="Modern bedroom furniture">
+
+            <h3>Modern Bedroom Bed</h3>
+
+            <p class="price">₹28,999</p>
+
+            <p class="product-description">
+                Modern bedroom furniture with an elegant look.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 9 -->
+        <div class="product-card" data-category="chairs">
+
+            <img
+                src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=800"
+                alt="Wooden accent chair">
+
+            <h3>Wooden Accent Chair</h3>
+
+            <p class="price">₹6,499</p>
+
+            <p class="product-description">
+                A stylish wooden chair for your favorite corner.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 10 -->
+        <div class="product-card" data-category="dining">
+
+            <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+                alt="Elegant dining room furniture">
+
+            <h3>Family Dining Set</h3>
+
+            <p class="price">₹26,999</p>
+
+            <p class="product-description">
+                A beautiful dining set for your family.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 11 -->
+        <div class="product-card" data-category="storage">
+
+            <img
+                src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800"
+                alt="Wooden bookshelf">
+
+            <h3>Wooden Bookshelf</h3>
+
+            <p class="price">₹9,499</p>
+
+            <p class="product-description">
+                Keep your books and essentials organized.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT 12 -->
+        <div class="product-card" data-category="decor">
+
+            <img
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800"
+                alt="Premium living room decor">
+
+            <h3>Premium Room Decor</h3>
+
+            <p class="price">₹3,999</p>
+
+            <p class="product-description">
+                Give your living space a fresh and elegant look.
+            </p>
+
+            <button type="button">Add to Cart</button>
+
+            <button type="button" class="wishlist-btn">♡</button>
+
+            <button type="button" class="details-btn">
+                View Details
+            </button>
+
+        </div>
+
+
+    </div>
+
+    <p id="no-products-message" hidden>
+        No products found. Try another search.
+    </p>
+
+</section>
+
+
+<!-- ABOUT US SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-content">
+
+        <span>ABOUT FURNISHFUSION</span>
+
+        <h2>Making Your Dream Home Beautiful</h2>
+
+        <p>
+            FurnishFusion is a furniture marketplace concept
+            created to help customers discover furniture for
+            their homes. We bring together stylish designs,
+            comfort and modern living ideas in one place.
+        </p>
+
+        <p>
+            From elegant sofas to beautiful bedroom furniture,
+            our collection is designed to help you create
+            spaces that feel like home.
+        </p>
+
+        <a href="#shop" class="shop-btn">
+            Explore Our Collection
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="why-choose-us">
+
+    <h2>Why Choose FurnishFusion?</h2>
+
+    <div class="why-list">
+
+        <div>
+            <span>✨</span>
+            <h3>Beautiful Designs</h3>
+            <p>Explore furniture styles for modern living.</p>
+        </div>
+
+        <div>
+            <span>🏡</span>
+            <h3>Home Inspiration</h3>
+            <p>Find ideas to make your home special.</p>
+        </div>
+
+        <div>
+            <span>💬</span>
+            <h3>Customer Support</h3>
+            <p>We are here to help with your questions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ SECTION -->
+<section class="faq-section" id="faq">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+
+        <h3>How can I find furniture?</h3>
+
+        <p>
+            You can browse our furniture collection or use
+            the search bar to find products.
+        </p>
+
+    </div>
+
+    <div class="faq-item">
+
+        <h3>How can I add products to my cart?</h3>
+
+        <p>
+            Select the Add to Cart button on the product
+            you want to add.
+        </p>
+
+    </div>
+
+    <div class="faq-item">
+
+        <h3>Can I save my favorite products?</h3>
+
+        <p>
+            Yes. Use the wishlist button to mark your
+            favorite furniture.
+        </p>
+
+    </div>
+
+    <div class="faq-item">
+
+        <h3>How can I contact FurnishFusion?</h3>
+
+        <p>
+            Use the contact section below to send us
+            your questions.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter">
+
+    <h2>Join Our Newsletter</h2>
+
+    <p>
+        Subscribe to receive furniture updates,
+        new arrivals and special offers.
+    </p>
+
+    <form id="newsletter-form">
+
+        <input
+            type="email"
+            id="newsletter-email"
+            placeholder="Enter your email address"
+            required>
+
+        <button type="submit">
+            Subscribe
+        </button>
+
+    </form>
+
+    <p id="newsletter-message"></p>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>
+        Have a question? Send us a message.
+    </p>
+
+    <form id="contact-form">
+
+        <input
+            type="text"
+            id="contact-name"
+            placeholder="Your Name"
+            required>
+
+        <input
+            type="email"
+            id="contact-email"
+            placeholder="Your Email"
+            required>
+
+        <input
+            type="text"
+            id="contact-subject"
+            placeholder="Subject"
+            required>
+
+        <textarea
+            id="contact-message"
+            placeholder="Write your message here..."
+            rows="5"
+            required></textarea>
+
+        <button type="submit">
+            Send Message
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- CHECKOUT SECTION -->
+<section class="checkout-section" id="checkout">
+
+    <h2>Checkout</h2>
+
+    <p>
+        Enter your delivery details to continue with your order.
+    </p>
+
+    <form id="checkout-form">
+
+        <input
+            type="text"
+            id="customer-name"
+            placeholder="Full Name"
+            required>
+
+        <input
+            type="email"
+            id="customer-email"
+            placeholder="Email Address"
+            required>
+
+        <input
+            type="tel"
+            id="customer-phone"
+            placeholder="Phone Number"
+            required>
+
+        <textarea
+            id="customer-address"
+            placeholder="Complete Delivery Address"
+            rows="4"
+            required></textarea>
+
+        <div class="ff-coupon-row"><input id="ff-coupon-code" placeholder="Coupon code (optional)"><button type="button" id="ff-apply-coupon">Apply Coupon</button></div>
+        <p id="ff-coupon-message"></p>
+        <label for="ff-payment-method">Payment method</label>
+        <select id="ff-payment-method"><option value="COD">Cash on Delivery</option><option value="Razorpay">Pay Online (Razorpay)</option></select>
+        <button type="submit">Place Order</button>
+
+    </form>
+
+    <p id="checkout-message"></p>
+
+</section>
+
+
+
+
+<!-- FURNISHFUSION ADVANCED FEATURES -->
+<section class="ff-advanced-section" id="advanced">
+  <div class="ff-advanced-heading"><span>SMARTER SHOPPING</span><h2>Explore Advanced Features</h2><p>Compare furniture, get design guidance and preview supported 3D models.</p></div>
+  <div class="ff-advanced-grid">
+    <article class="ff-advanced-card ff-ai-card">
+      <h3>✨ AI Furniture Assistant</h3><p>Ask about furniture selection, room styling and materials.</p>
+      <div id="ff-ai-chat" class="ff-ai-chat" aria-live="polite"><p class="ff-ai-bubble">Hello! Tell me about your room and what furniture you need.</p></div>
+      <form id="ff-ai-form"><input id="ff-ai-message" maxlength="1500" placeholder="Example: Suggest a sofa for a small living room" required><button>Ask AI</button></form>
+      <small id="ff-ai-status"></small>
+    </article>
+    <article class="ff-advanced-card">
+      <h3>⚖️ Product Comparison</h3><p>Select products to compare their price, category and availability.</p>
+      <div id="ff-compare-list"></div><button type="button" id="ff-compare-btn">Compare selected</button>
+      <div id="ff-compare-result"></div>
+    </article>
+    <article class="ff-advanced-card">
+      <h3>🪄 AR / 3D Preview</h3><p>Paste a trusted furniture GLB model URL to preview it. AR availability depends on your device and browser.</p>
+      <input id="ff-model-url" type="url" placeholder="https://example.com/furniture.glb">
+      <button type="button" id="ff-load-model">Load 3D / AR Preview</button>
+      <div id="ff-model-viewer-wrap"><p>3D model preview appears here.</p></div>
+      <small>Only load model files from sources you trust.</small>
+    </article>
+  </div>
+</section>
+
+<!-- FURNISHFUSION 3D ROOM PLANNER -->
+<section class="ff-room-section" id="room-planner">
+    <div class="ff-room-heading">
+        <span class="ff-room-eyebrow">DESIGN YOUR DREAM HOME</span>
+        <h2>3D Room Planner</h2>
+        <p>Create your room, arrange furniture and save your design to your account.</p>
+    </div>
+
+    <div class="ff-room-layout">
+        <aside class="ff-room-sidebar">
+            <h3>Furniture Library</h3>
+            <p>Select furniture to add to your room.</p>
+            <div class="ff-room-library">
+                <button data-room-add="sofa">🛋️ Add Sofa</button>
+                <button data-room-add="bed">🛏️ Add Bed</button>
+                <button data-room-add="chair">🪑 Add Chair</button>
+                <button data-room-add="table">🪵 Add Table</button>
+                <button data-room-add="wardrobe">🚪 Add Wardrobe</button>
+            </div>
+
+            <div class="ff-room-selected">
+                <h3>Selected Furniture</h3>
+                <p id="ff-room-selection">Nothing selected</p>
+                <div class="ff-room-actions">
+                    <button id="ff-room-rotate">↻ Rotate</button>
+                    <button id="ff-room-enlarge">＋ Resize</button>
+                    <button id="ff-room-shrink">－ Resize</button>
+                    <button id="ff-room-delete" class="danger">Delete</button>
+                </div>
+            </div>
+
+            <div class="ff-room-save">
+                <label for="ff-room-name">Design name</label>
+                <input id="ff-room-name" maxlength="100" value="My Dream Room">
+                <button id="ff-room-save-btn">Save Design</button>
+                <button id="ff-room-load-btn">Load Saved Designs</button>
+                <select id="ff-room-saved-list">
+                    <option value="">Choose saved design</option>
+                </select>
+                <button id="ff-room-open-btn">Open Selected Design</button>
+                <button id="ff-room-update-btn">Update Current Design</button>
+                <button id="ff-room-delete-design">Delete Saved Design</button>
+                <p id="ff-room-message" aria-live="polite"></p>
+            </div>
+        </aside>
+
+        <div class="ff-room-workspace">
+            <div class="ff-room-toolbar">
+                <span>3D INTERACTIVE SPACE</span>
+                <button id="ff-room-reset">Reset Camera</button>
+            </div>
+            <div id="ff-room-canvas">
+                <div class="ff-room-loading">Preparing your 3D room...</div>
+            </div>
+            <div class="ff-room-instructions">
+                Drag furniture to move it. Drag empty space to rotate the view.
+                Scroll to zoom. Select an item to edit it.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>FurnishFusion</h2>
+
+    <p>
+        Make your home beautiful with furniture
+        that brings comfort and style.
+    </p>
+
+    <div class="footer-links">
+
+        <a href="#home">Home</a>
+
+        <a href="#shop">Shop</a>
+
+        <a href="#about">About Us</a>
+
+        <a href="#contact">Contact</a>
+        <a href="/account">My Account</a>
+        <a href="/admin">Admin</a>
+
+        <a href="#faq">FAQ</a>
+
+    </div>
+
+    <p>
+        © 2026 FurnishFusion. All Rights Reserved.
+    </p>
+
+    <p>
+        Designed with ❤️ for beautiful homes.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='3d-viewer.js') }}"></script>
+<script src="{{ url_for('static', filename='backend.js') }}"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="{{ url_for('static', filename='room-planner.js') }}"></script>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script src="{{ url_for('static', filename='advanced.js') }}"></script>
+</body>
+</html>

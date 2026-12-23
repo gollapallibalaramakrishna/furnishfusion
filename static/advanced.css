@@ -1,0 +1,22 @@
+
+/* FurnishFusion advanced features */
+.ff-advanced-section{padding:76px 6%;background:#f5f1eb;color:#28251f}
+.ff-advanced-heading{text-align:center;margin:0 auto 32px;max-width:720px}
+.ff-advanced-heading>span{letter-spacing:3px;font-size:12px;color:#9a7047;font-weight:700}
+.ff-advanced-heading h2{font-size:clamp(28px,4vw,42px);margin:10px 0}
+.ff-advanced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1250px;margin:auto}
+.ff-advanced-card{background:#fff;border:1px solid #e7dfd3;border-radius:18px;padding:22px;box-shadow:0 12px 34px #47351a0d;min-width:0}
+.ff-advanced-card h3{margin-top:0}.ff-advanced-card input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #d8d0c4;border-radius:9px;margin:6px 0;box-sizing:border-box}
+.ff-advanced-card button,.ff-coupon-row button{border:0;border-radius:9px;background:#795735;color:#fff;padding:11px 16px;cursor:pointer;margin-top:8px}
+.ff-ai-chat{height:210px;overflow:auto;background:#f8f6f2;padding:12px;border-radius:12px;margin:12px 0}
+.ff-ai-bubble,.ff-user-bubble{padding:10px 12px;border-radius:12px;max-width:94%;line-height:1.5}
+.ff-ai-bubble{background:#e8e0d5}.ff-user-bubble{background:#dce9e4;margin-left:auto}
+.ff-compare-option{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid #eee;align-items:center}
+.ff-compare-option span{display:flex;justify-content:space-between;gap:8px;flex:1}
+.ff-compare-table{overflow:auto;margin-top:14px}.ff-compare-table table{border-collapse:collapse;width:100%;font-size:13px}
+.ff-compare-table th,.ff-compare-table td{border:1px solid #e4ddd4;padding:8px;text-align:left;vertical-align:top}
+#ff-model-viewer-wrap{margin-top:14px;min-height:80px;background:#f5f3ef;border-radius:14px;padding:10px}
+.ff-coupon-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ff-coupon-row input{flex:1;min-width:160px;padding:12px;border:1px solid #d8d0c4;border-radius:9px}
+@media(max-width:900px){.ff-advanced-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.ff-advanced-grid{grid-template-columns:1fr}.ff-advanced-section{padding:48px 5%}}
