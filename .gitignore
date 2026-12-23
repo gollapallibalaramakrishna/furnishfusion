@@ -14,3 +14,6 @@ __pycache__/
 *_backup_*
 *_backup.py
 *background-backup*
+.vercel/
+.vercel
+.env*

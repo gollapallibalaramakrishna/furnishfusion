@@ -1,3 +1,4 @@
+import turso_serverless
 import os, sqlite3, json, hmac, hashlib, base64, urllib.request, urllib.error, smtplib
 from email.message import EmailMessage
 from datetime import datetime, timedelta
@@ -84,7 +85,7 @@ def register_enhancements(app, db, login_required, admin_required, bad, current_
             try:
                 con.execute('INSERT INTO coupons(code,discount_type,discount_value,min_order,max_discount,expires_at,usage_limit) VALUES(?,?,?,?,?,?,?)',
                             (code,typ,value,minimum,maximum,(str(d.get('expires_at',''))+'T23:59:59' if d.get('expires_at') else ''),limit)); con.commit()
-            except sqlite3.IntegrityError: con.close(); return bad('Coupon already exists.',409)
+            except (sqlite3.IntegrityError, turso_serverless.IntegrityError): con.close(); return bad('Coupon already exists.',409)
         rows=con.execute('SELECT * FROM coupons ORDER BY id DESC').fetchall(); con.close()
         return jsonify(coupons=[dict(r) for r in rows])
 

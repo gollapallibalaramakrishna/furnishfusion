@@ -1,4 +1,5 @@
-import os, sqlite3, secrets, json, json, math
+import os, sqlite3, secrets, json, math
+import turso_serverless
 from datetime import datetime, timedelta
 from functools import wraps
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for, flash
@@ -10,8 +11,23 @@ DB_PATH=os.path.join(BASE_DIR,'furnishfusion.db')
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get('FF_SECRET_KEY','change-this-secret-before-deployment'), SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax')
 
+DB_INTEGRITY_ERRORS = (sqlite3.IntegrityError, turso_serverless.IntegrityError)
+
 def db():
-    con=sqlite3.connect(DB_PATH); con.row_factory=sqlite3.Row; return con
+    url = os.environ.get('TURSO_DATABASE_URL')
+    token = os.environ.get('TURSO_AUTH_TOKEN')
+
+    if url and token:
+        con = turso_serverless.connect(url, auth_token=token)
+        con.row_factory = turso_serverless.Row
+        return con
+
+    if os.environ.get('VERCEL'):
+        raise RuntimeError('TURSO_DATABASE_URL and TURSO_AUTH_TOKEN must be configured.')
+
+    con = sqlite3.connect(DB_PATH)
+    con.row_factory = sqlite3.Row
+    return con
 
 def init_db():
     con=db(); c=con.cursor()
@@ -181,7 +197,7 @@ def signup():
     con=db()
     try:
         cur=con.execute('INSERT INTO users(name,email,password_hash,created_at) VALUES(?,?,?,?)',(name,email,generate_password_hash(pw),datetime.utcnow().isoformat()));con.commit();session['user_id']=cur.lastrowid
-    except sqlite3.IntegrityError:con.close();return bad('An account with this email already exists.',409)
+    except DB_INTEGRITY_ERRORS:con.close();return bad('An account with this email already exists.',409)
     con.close();return jsonify(user=current_user()),201
 
 @app.post('/api/auth/login')
@@ -514,7 +530,7 @@ def admin_categories():
         name=(request.get_json() or {}).get('name','').strip()
         if name:
             try:con.execute('INSERT INTO categories(name) VALUES(?)',(name,));con.commit()
-            except sqlite3.IntegrityError:con.close();return bad('Category already exists.',409)
+            except DB_INTEGRITY_ERRORS:con.close();return bad('Category already exists.',409)
     rows=con.execute('SELECT * FROM categories ORDER BY name').fetchall();con.close();return jsonify(categories=[dict(x) for x in rows])
 @app.route('/api/admin/payments',methods=['GET','PUT'])
 @admin_required
@@ -530,7 +546,7 @@ def create_admin():
     if len(pw)<12:print('Use at least 12 characters.');return
     con=db()
     try:con.execute('INSERT INTO users(name,email,password_hash,role,created_at) VALUES(?,?,?,?,?)',(name,email,generate_password_hash(pw),'admin',datetime.utcnow().isoformat()));con.commit();print('Admin account created.')
-    except sqlite3.IntegrityError:print('That email already exists. Ask an existing administrator to grant admin role.')
+    except DB_INTEGRITY_ERRORS:print('That email already exists. Ask an existing administrator to grant admin role.')
     con.close()
 
 from enhancements import register_enhancements
