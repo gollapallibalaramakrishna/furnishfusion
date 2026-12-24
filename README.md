@@ -4,27 +4,23 @@ An online furniture store built with Flask and JavaScript, with a room planner, 
 
 ## Screenshots
 
-Screenshots coming soon.
-
-<!--
-Add PNG files to a "screenshots" folder, then remove this comment's opening and closing lines
-and the "Screenshots coming soon." line above.
-
 ### Home page
 ![Home page](screenshots/home.png)
 
-### Product details and 3D view
-![Product details](screenshots/product.png)
+### Shop by category
+![Shop by category](screenshots/categories.png)
 
-### Room planner
-![Room planner](screenshots/room-planner.png)
+### Offers
+![Offers](screenshots/offers.png)
 
-### Cart and checkout
-![Cart and checkout](screenshots/cart.png)
+### Products
+![Products](screenshots/products.png)
 
-### Admin dashboard
-![Admin dashboard](screenshots/admin.png)
--->
+### Shopping cart
+![Shopping cart](screenshots/cart.png)
+
+### 3D room planner
+![3D room planner](screenshots/room-planner.png)
 
 ## Features
 
